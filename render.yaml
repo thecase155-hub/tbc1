@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: tbc-school
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: DEV_EMAIL
+        sync: false
+      - key: DEV_PASSWORD
+        sync: false
