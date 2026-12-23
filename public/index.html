@@ -1,0 +1,14 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TBC – ระบบแจ้งเหตุโรงเรียน</title><link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#d6342c">
+<link rel="icon" href="/images/app/icon-192.png"><link rel="apple-touch-icon" href="/images/app/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="/style.css">
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script></head><body>
+<div id="main" hidden><header><img class="logo" src="/images/icons/logo.png" alt=""><h1 id="school">TBC</h1>
+<button id="bell" title="เปิดการแจ้งเตือน"><img class="i" src="/images/icons/bell.png" alt="เปิดแจ้งเตือน"></button>
+<button id="pw" title="บัญชี/เปลี่ยนรหัสผ่าน"><img class="i" src="/images/icons/user.png" alt="บัญชี"></button>
+<button id="out" title="ออกจากระบบ"><img class="i" src="/images/icons/logout.png" alt="ออกจากระบบ"></button></header>
+<div id="offline"><img class="i" style="filter:brightness(0) invert(1)" src="/images/icons/offline.png" alt=""> ออฟไลน์ – แจ้งเหตุได้ ระบบจะส่งให้อัตโนมัติเมื่อมีสัญญาณ</div>
+<div id="banner"></div><div class="wrap" id="view"></div><nav id="nav"></nav>
+<button id="fab"><img class="i" src="/images/icons/send.png" alt="">แจ้งเหตุ</button>
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div></div>
+<script src="/app.js"></script></body></html>

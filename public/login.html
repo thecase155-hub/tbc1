@@ -1,0 +1,60 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>เข้าสู่ระบบ – TBC</title><link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#d6342c"><link rel="icon" href="/images/app/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#d6342c;--ink:#1f2430;--mute:#6b7280;--line:#f0dcd2;font-family:"Noto Sans Thai",system-ui,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;color:var(--ink);background:linear-gradient(160deg,#e8453c,#a3231c 70%);overflow-x:hidden}
+.bg i{position:fixed;border-radius:50%;background:#ffffff14;animation:drift 14s ease-in-out infinite alternate}
+.bg i:nth-child(1){width:340px;height:340px;left:-90px;top:-60px}
+.bg i:nth-child(2){width:240px;height:240px;right:-60px;top:35%;animation-duration:18s}
+.bg i:nth-child(3){width:420px;height:420px;left:25%;bottom:-220px;animation-duration:22s}
+@keyframes drift{to{transform:translate(40px,-30px) scale(1.08)}}
+.card{position:relative;background:#fff;border-radius:24px;padding:28px 24px 22px;width:100%;max-width:390px;text-align:center;box-shadow:0 24px 60px #5a0f0b66;
+ animation:cardIn .7s cubic-bezier(.2,.9,.25,1) both;transition:transform .28s ease,opacity .28s ease}
+@keyframes cardIn{from{opacity:0;transform:translateY(46px) scale(.95)}}
+.card.leave{opacity:0;transform:translateX(-50px) scale(.97)}
+.card.done{transform:scale(1.03);box-shadow:0 0 0 6px #22c55e66,0 24px 60px #5a0f0b66}
+.radar{position:relative;width:84px;height:84px;margin:0 auto 6px}
+.radar img{position:relative;width:84px;height:84px;z-index:1;animation:beat 2.4s ease-in-out infinite}
+.radar::before,.radar::after{content:"";position:absolute;inset:6px;border-radius:50%;border:2px solid var(--red);opacity:0;animation:ring 2.4s ease-out infinite}
+.radar::after{animation-delay:1.2s}
+@keyframes ring{0%{transform:scale(.7);opacity:.7}100%{transform:scale(1.9);opacity:0}}
+@keyframes beat{0%,100%{transform:scale(1)}8%{transform:scale(1.1)}16%{transform:scale(1)}}
+h1{margin:6px 0 2px;font-size:24px}.sub{margin:0 0 16px;color:var(--mute);font-size:14px}
+.field{position:relative;margin:10px 0;text-align:left}
+.field input{width:100%;font:inherit;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;transition:border-color .2s,box-shadow .2s}
+.field input:focus{outline:0;border-color:var(--red);box-shadow:0 0 0 4px #d6342c22}
+.field .eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--red);font:600 13px inherit;cursor:pointer;padding:6px}
+.btn{width:100%;margin-top:10px;background:var(--red);color:#fff;border:0;border-radius:12px;padding:14px;font:600 16px inherit;display:flex;gap:8px;justify-content:center;align-items:center;cursor:pointer;transition:transform .15s,background .2s}
+.btn:hover{background:#bf2a23}.btn:active{transform:scale(.97)}.btn img{width:22px;height:22px;filter:brightness(0) invert(1)}
+.btn:disabled{opacity:.85;cursor:wait}.spin{display:none;width:18px;height:18px;border:3px solid #fff6;border-top-color:#fff;border-radius:50%;animation:rot .7s linear infinite}
+.loading .spin{display:block}.loading .btn img{display:none}@keyframes rot{to{transform:rotate(360deg)}}
+.err{min-height:22px;margin-top:6px;font-size:14px;color:var(--red)}
+.shake{animation:shake .4s}@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.alt{margin:16px 0 0;font-size:14px;color:var(--mute)}.alt a{color:var(--red);font-weight:600;text-decoration:none}.alt a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:3px solid #d6342c66;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="bg"><i></i><i></i><i></i></div>
+<main class="card" id="card"><div class="radar"><img src="/images/icons/logo.png" alt="TBC"></div>
+<h1>เข้าสู่ระบบ</h1><p class="sub">เห็นเหตุ แจ้งได้ทันที ช่วยกันทั้งชุมชน</p>
+<form id="f" novalidate><div class="field"><input id="email" type="text" placeholder="อีเมล หรือ รหัสนักเรียน" autocomplete="username" autocapitalize="none"></div><div class="field"><input id="password" type="password" placeholder="รหัสผ่าน" autocomplete="current-password"><button type="button" class="eye">แสดง</button></div><div class="err" id="err" role="alert"></div>
+<button class="btn" id="go"><img src="/images/icons/login.png" alt=""><span>เข้าสู่ระบบ</span><b class="spin"></b></button></form>
+<p class="alt">ยังไม่มีบัญชี? <a href="/register.html" id="sw">สมัครสมาชิก</a></p></main>
+<script>
+const $=s=>document.querySelector(s);
+try{const m=JSON.parse(localStorage.getItem('me')||'null');if(m&&m.token)location.replace('/')}catch{}
+$('#sw').onclick=e=>{e.preventDefault();const u=e.currentTarget.href;$('#card').classList.add('leave');setTimeout(()=>location.href=u,260)};
+document.querySelectorAll('.eye').forEach(b=>b.onclick=()=>{const i=b.previousElementSibling,s=i.type=='password';i.type=s?'text':'password';b.textContent=s?'ซ่อน':'แสดง'});
+function fail(m){const c=$('#card');$('#err').textContent=m;c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake')}
+$('#f').onsubmit=async e=>{e.preventDefault();$('#err').textContent='';
+ const v=id=>$('#'+id)?$('#'+id).value.trim():'';const d={name:v('name'),email:v('email'),password:$('#password').value};
+ if(!d.email||!d.password)return fail('กรอกอีเมล/รหัสนักเรียน และรหัสผ่าน');
+ if(!navigator.onLine)return fail('ไม่มีอินเทอร์เน็ต ต้องออนไลน์เพื่อเข้าสู่ระบบ');
+ $('#f').classList.add('loading');$('#go').disabled=true;
+ try{const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}),j=await r.json();
+  if(!r.ok)throw new Error(j.error||'เกิดข้อผิดพลาด');
+  localStorage.setItem('me',JSON.stringify(j));$('#card').classList.add('done');setTimeout(()=>location.replace('/'),450)}
+ catch(x){fail(x instanceof TypeError?'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ลองใหม่อีกครั้ง':x.message);$('#f').classList.remove('loading');$('#go').disabled=false}};
+</script></body></html>
